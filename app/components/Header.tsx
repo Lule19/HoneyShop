@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useCart } from '../context/CartContext';
+import SiteSearch from './SiteSearch';
 
 export default function Header() {
   const { cartCount, setIsCartOpen } = useCart();
@@ -69,6 +70,9 @@ export default function Header() {
               </Link>
             </li>
           </ul>
+
+          {/* Globalna pretraga dostupna na svim stranicama */}
+          <SiteSearch scrolled={scrolled} mobileMenuOpen={mobileMenuOpen} />
           
           {/* Cart Button */}
           <button 

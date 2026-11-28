@@ -1,9 +1,16 @@
 import Link from "next/link";
-import ProductCard from "./components/ProductCard";
+import ProductSearch from "./components/ProductSearch";
 import { products } from "./data/products";
 import Image from 'next/image';
 
-export default function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ search?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const searchQuery = typeof params.search === "string" ? params.search : "";
+
   return (
     <div className="space-y-20 pb-20">
       {/* Hero Sekcija */}
@@ -40,19 +47,11 @@ export default function Home() {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {products.map((product) => (
-            <ProductCard 
-              key={product.id}
-              id={product.id}
-              title={product.title}
-              price={product.price.toString()}
-              type={product.type}
-              image={product.image}
-              available={product.available}
-            />
-          ))}
-        </div>
+        <ProductSearch
+          key={searchQuery}
+          products={products}
+          initialQuery={searchQuery}
+        />
       </section>
 
       {/* Video / Drone Sekcija - Grid Prikaz */}
