@@ -71,7 +71,7 @@ export default function SiteSearch({ scrolled, mobileMenuOpen }: SiteSearchProps
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full mt-3 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-yellow-100 bg-white shadow-xl">
+        <div className="fixed left-4 right-4 top-20 z-[60] overflow-hidden rounded-2xl border border-yellow-100 bg-white shadow-xl md:absolute md:left-auto md:right-0 md:top-full md:z-auto md:mt-3 md:w-[22rem]">
           <form onSubmit={handleSubmit} className="p-3">
             <label htmlFor="site-search" className="sr-only">
               Pretraži proizvode
